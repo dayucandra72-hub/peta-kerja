@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peta Kerja 1 Bulan</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#14213d;--mute:#5b6b85;--line:#d5dce7;--acc:#2f5bea;--acc2:#e9a23b;--ok:#2e9e6b;--accsoft:#e3eafd;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1624;--card:#18223a;--ink:#e8edf7;--mute:#9aa8c2;--line:#2a3756;--acc:#6f93ff;--acc2:#f0b155;--ok:#4ac48c;--accsoft:#22305a}}
+:root[data-theme="dark"]{--bg:#0f1624;--card:#18223a;--ink:#e8edf7;--mute:#9aa8c2;--line:#2a3756;--acc:#6f93ff;--acc2:#f0b155;--ok:#4ac48c;--accsoft:#22305a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:8px 0 6px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 20px;max-width:56ch}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+@media(max-width:560px){.hero{grid-template-columns:1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.big{font-size:34px;font-weight:800;line-height:1}
+.mute{color:var(--mute);font-size:14px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .4s}
+.bar.g i{background:var(--acc2)}
+.bar.g.full i{background:var(--ok)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.tab{flex:1 0 auto;min-width:120px;text-align:left;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;cursor:pointer}
+.tab b{display:block}
+.tab small{color:var(--mute)}
+.tab[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tab[aria-selected="true"] small{color:#e6ecff}
+.goal{background:var(--accsoft);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.proj{margin-bottom:14px}
+.proj h3{margin:0 0 8px;font-size:17px;display:flex;justify-content:space-between;gap:8px}
+.proj h3 span{color:var(--mute);font-weight:400;font-size:13px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.task:first-of-type{border-top:0}
+.task input{width:20px;height:20px;margin-top:2px;accent-color:var(--ok);flex:none;cursor:pointer}
+.task .t{flex:1}
+.task .h{color:var(--mute);font-size:13px;white-space:nowrap}
+.task.done .t{text-decoration:line-through;color:var(--mute)}
+.income form{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-width:0}
+#nm{flex:2 1 160px}#am{flex:1 1 110px}
+button.add,button.reset{font:inherit;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;background:var(--acc);color:#fff;font-weight:600}
+button.reset{background:transparent;color:var(--mute);border:1px solid var(--line);font-weight:400;font-size:13px;margin-top:20px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.row button{background:none;border:0;color:var(--mute);cursor:pointer;font:inherit}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Peta kerja 1 bulan</h1>
+<p class="sub">Disusun untuk satu orang, sekitar 3 jam per hari (21 jam per minggu). Urutannya dari yang paling cepat jadi uang ke yang paling lambat.</p>
+
+<div class="hero">
+  <div class="box"><div class="mute">Progres keseluruhan</div><div class="big" id="pct">0%</div>
+    <div class="bar"><i id="pbar"></i></div><div class="mute" id="ptxt"></div></div>
+  <div class="box income"><div class="mute">Pemasukan vs target balik modal</div><div class="big" id="inc">Rp 0</div>
+    <div class="bar g" id="gbar"><i id="ibar"></i></div><div class="mute" id="itxt"></div></div>
+</div>
+
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="week"></div>
+
+<div class="box income" style="margin-top:18px">
+  <h3 style="margin:0">Catat pemasukan</h3>
+  <p class="mute" style="margin:4px 0 0">Target awal: Rp 350.000 (langganan Claude $20 ditambah biaya hosting dan domain). Ubah di kolom bawah.</p>
+  <form id="f"><input type="text" id="nm" placeholder="Dari mana (misal: DP website Rombo)" required><input type="number" id="am" placeholder="Nominal (Rp)" min="0" required><button class="add">Tambah</button></form>
+  <div class="mute">Target (Rp): <input type="number" id="tg" style="width:130px"></div>
+  <div id="list"></div>
+</div>
+<button class="reset" id="rs">Hapus semua centang dan catatan</button>
+</div>
+
+<script>
+var WEEKS=[
+{t:"Minggu 1",s:"Penawaran terkirim",g:"Rombo Depok dan Bimbel Al Birru sudah menerima penawaran lengkap dengan harga.",p:[
+ {n:"Website klien",k:[["Hitung biaya hosting, domain bulanan, dan pengeluaran Claude per bulan",2],["Tentukan 3 paket harga (hemat, standar, lengkap) beserta margin",2],["Susun proposal Rombo Depok",3],["Susun proposal Bimbel Al Birru",3],["Kirim kedua penawaran dan jadwalkan tagih kabar di H+3",1]]},
+ {n:"My3D, aplikasi kasir",k:[["Tulis daftar fitur, peran login (pemilik, CS, produksi), dan alur order",3]]},
+ {n:"Konten DKWH dan My3D",k:[["Rancang 30 ide konten dan jadwal posting dengan Claude",3]]}]},
+{t:"Minggu 2",s:"Kasir My3D mulai jadi",g:"Login per peran dan halaman input order berjalan. Penawaran ditindaklanjuti.",p:[
+ {n:"Website klien",k:[["Tagih kabar dan revisi penawaran sesuai tanggapan klien",2],["Jika deal: mulai kerjakan website (kerja sisa jam di sini)",0]]},
+ {n:"My3D, aplikasi kasir",k:[["Rancang database dan halaman login berbasis peran",5],["Halaman input order: daftar harga, foto produk, nama pemesan",6],["Tampilan produksi: tujuan kirim, deadline, foto, tanpa harga",4]]},
+ {n:"Konten DKWH dan My3D",k:[["Produksi dan jadwalkan konten minggu pertama",3]]}]},
+{t:"Minggu 3",s:"Bot WhatsApp dan alat foto",g:"Bot FAQ per iklan aktif dan bisa oper ke CS Niko. Alat pencerah foto bisa dipakai.",p:[
+ {n:"My3D, aplikasi kasir",k:[["Uji dengan order asli dan perbaiki kendalanya",4],["Fitur ubah foto selfie menjadi gambar acuan figure 3D",4]]},
+ {n:"My3D, bot WhatsApp",k:[["Tulis FAQ dan alur percakapan untuk tiap iklan Meta",3],["Bangun bot, lengkap dengan tombol chat ke penjual (CS Niko)",6]]},
+ {n:"My3D, alat pencerah foto",k:[["Buat halaman web untuk mencerahkan dan memperhalus foto tanpa mengubah bentuk",4]]}]},
+{t:"Minggu 4",s:"Otomatisasi dan evaluasi",g:"Shopee, Lynk id, dan Adobe Stock mulai jalan. Hitung untung rugi bulan ini.",p:[
+ {n:"Marketplace Helper",k:[["Tambah fitur upload Shopee",6]]},
+ {n:"Penjualan online",k:[["Upload produk My3D ke Lynk id",2]]},
+ {n:"Adobe Stock",k:[["Riset tema laris dan buat 10 aset (vektor, HTML/CSS motion)",4]]},
+ {n:"Bot konten DKWH",k:[["Susun konten planner dan jadwal posting otomatis",4]]},
+ {n:"Evaluasi",k:[["Hitung pemasukan dan pengeluaran, pilih proyek bulan depan",2]]}]}
+];
+var KEY="peta1bulan",S={done:{},inc:[],tg:350000,wk:0};
+try{var r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function rp(n){return "Rp "+Math.round(n).toLocaleString("id-ID")}
+function stat(w){var d=0,t=0,hd=0,ht=0;WEEKS[w].p.forEach(function(p,pi){p.k.forEach(function(k,ki){t++;ht+=k[1];if(S.done[w+"-"+pi+"-"+ki]){d++;hd+=k[1]}})});return{d:d,t:t,hd:hd,ht:ht}}
+function render(){
+ var D=0,T=0,HD=0,HT=0;
+ var tabs=WEEKS.map(function(w,i){var s=stat(i);D+=s.d;T+=s.t;HD+=s.hd;HT+=s.ht;
+  return '<button class="tab" role="tab" aria-selected="'+(i===S.wk)+'" data-w="'+i+'"><b>'+w.t+'</b><small>'+s.d+'/'+s.t+' tugas</small></button>'}).join("");
+ document.getElementById("tabs").innerHTML=tabs;
+ var pc=T?Math.round(D/T*100):0;
+ document.getElementById("pct").textContent=pc+"%";
+ document.getElementById("pbar").style.width=pc+"%";
+ document.getElementById("ptxt").textContent=D+" dari "+T+" tugas, sekitar "+HD+" dari "+HT+" jam";
+ var w=WEEKS[S.wk],h='<div class="goal"><b>'+w.s+'.</b> '+w.g+'</div>';
+ w.p.forEach(function(p,pi){var hrs=p.k.reduce(function(a,k){return a+k[1]},0);
+  h+='<div class="box proj"><h3>'+p.n+'<span>'+hrs+' jam</span></h3>';
+  p.k.forEach(function(k,ki){var id=S.wk+"-"+pi+"-"+ki,c=S.done[id];
+   h+='<label class="task'+(c?' done':'')+'"><input type="checkbox" data-id="'+id+'"'+(c?' checked':'')+'><span class="t">'+k[0]+'</span><span class="h">'+(k[1]?k[1]+' jam':'fleksibel')+'</span></label>'});
+  h+='</div>'});
+ document.getElementById("week").innerHTML=h;
+ var tot=S.inc.reduce(function(a,x){return a+x.a},0),g=S.tg>0?Math.min(100,tot/S.tg*100):0;
+ document.getElementById("inc").textContent=rp(tot);
+ document.getElementById("ibar").style.width=g+"%";
+ document.getElementById("gbar").className="bar g"+(g>=100?" full":"");
+ document.getElementById("itxt").textContent=tot>=S.tg?"Sudah balik modal. Sisanya adalah untung.":"Kurang "+rp(S.tg-tot)+" lagi untuk balik modal";
+ document.getElementById("tg").value=S.tg;
+ document.getElementById("list").innerHTML=S.inc.map(function(x,i){return '<div class="row"><span>'+x.n.replace(/</g,"&lt;")+'</span><span>'+rp(x.a)+' <button data-del="'+i+'" aria-label="Hapus">Hapus</button></span></div>'}).join("");
+}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-w]");if(t){S.wk=+t.dataset.w;save();render()}
+ var d=e.target.closest("[data-del]");if(d){S.inc.splice(+d.dataset.del,1);save();render()}});
+document.addEventListener("change",function(e){var id=e.target.dataset&&e.target.dataset.id;if(id){if(e.target.checked)S.done[id]=1;else delete S.done[id];save();render()}});
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();var n=document.getElementById("nm"),a=document.getElementById("am");
+ S.inc.push({n:n.value,a:+a.value});n.value="";a.value="";save();render()});
+document.getElementById("tg").addEventListener("change",function(e){S.tg=+e.target.value||0;save();render()});
+document.getElementById("rs").addEventListener("click",function(){if(confirm("Hapus semua centang dan catatan pemasukan?")){S={done:{},inc:[],tg:350000,wk:0};save();render()}});
+render();
+</script>
+</body>
+</html>
